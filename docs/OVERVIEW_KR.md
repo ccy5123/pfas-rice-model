@@ -7,7 +7,7 @@
 >
 > 🖥️ **앱 사용법**(일반인~전문가, 한국어)은 **[`docs/MANUAL_KR.md`](MANUAL_KR.md)** 를 보세요.
 
-![모델 구조 모식도](figures/model_schematic.png)
+![모델 구조 모식도](figures/model_structure_paper.png)
 
 ---
 

@@ -3,25 +3,21 @@
 # validation/report_y2_figures.py
 # -----------------------------------------------------------------------------
 # Two figures for the year-2 annual report (rice section), on the current default
-# configuration (amendment 4, main dcb32a7):
+# configuration (amendment 4), drawn with FIGSTYLE v1.2 (validation/figstyle.py, the block
+# verbatim), medium "paper", width "double" (7.0 in = 17.8 cm), saved by save_figure() as SVG +
+# 600-dpi PNG after its overlap check:
 #
-#   1. validation/figures/report_y2_kim2019_grain.png
-#      Kim 2019 Korean paddy fields: brown-rice BAF, measured (published point, non-detects
-#      as a 0-MDL interval) against the default (redistributed_fit) and the lipid-loading
-#      comparison (redistributed_lipid). Same layout as policy_kim2019_grain.png. The log10
-#      RMSE printed on the figure is recomputed here from the same scoring functions as
-#      validation/transfer_sourced.py and checked against params/transfer_scores.json
+#   1. validation/figures/kim2019_brown_rice_baf_paper.{svg,png}
+#      Kim 2019 Korean paddy fields: brown-rice BAF, measured (published point; non-detects as
+#      a 0-MDL interval) against the default (redistributed_fit) and the lipid co-loading
+#      comparison (redistributed_lipid). The log10 RMSE on the figure is recomputed with the
+#      scoring of validation/transfer_sourced.py and checked against params/transfer_scores.json
 #      (default 0.561 point / 0.443 interval, CLAUDE.md 6.3); the script stops if they differ.
-#   2. docs/figures/model_schematic.png
-#      The model structure as shipped after amendment 4 (linear equilibrium root entry ->
-#      xylem split over 4 stem segments + leaf + panicle -> phloem from the leaf to brown
-#      rice and back to the root; panicle transpiration to a terminal husk + rachis pool;
-#      K_cw from measured sorption on surrogate sorbents, not on rice cell walls).
-#
-# Style: PNG, 300 dpi, 17 cm wide, English labels, Inter, Okabe-Ito colours, no in-figure
-# title (the report carries the caption). The written FIGSTYLE v1.2 spec was not in the
-# repository when this was made; the constants below are the stand-in and are the one place
-# to change.
+#   2. docs/figures/model_structure_paper.{svg,png}
+#      The model structure as shipped after amendment 4: linear equilibrium root entry -> xylem
+#      split over 4 stem segments + leaf + panicle (husk + rachis pool) -> phloem from the leaf to
+#      brown rice and back to the root; K_cw from measured sorption on surrogate sorbents, not on
+#      rice cell walls.
 #
 #   python validation/report_y2_figures.py            (~10 s)
 # =============================================================================
@@ -31,8 +27,6 @@ import json
 import os
 import sys
 
-import numpy as np
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "src"))
@@ -40,36 +34,21 @@ sys.path.insert(0, HERE)
 
 import matplotlib                      # noqa: E402
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt        # noqa: E402
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch   # noqa: E402
+
+from figstyle import *                 # noqa: E402,F401,F403  (FIGSTYLE v1.2)
+from figstyle import (MEDIA, MUTED, PALETTE, MARKERS, LINESTYLES, INK,   # noqa: E402
+                      allow_overlap, apply_style, axis_label, new_figure, save_figure)
+from matplotlib.patches import FancyBboxPatch                            # noqa: E402
 
 import kim2019_censored as K           # noqa: E402
 import literature_params as lp         # noqa: E402
 import model_api as api                # noqa: E402
 
-# --- style (stand-in for FIGSTYLE v1.2) --------------------------------------
-CM = 1 / 2.54
-WIDTH_CM = 17.0
-DPI = 300
-FONT = "Inter"
-FS_TICK, FS_LABEL, FS_SMALL = 8.0, 9.0, 7.5
-C_OBS = "#000000"
-C_DEFAULT = "#0072B2"      # Okabe-Ito blue
-C_LIPID = "#E69F00"        # Okabe-Ito orange
-C_BAND = "#BBBBBB"
-
-plt.rcParams.update({
-    "font.family": "sans-serif", "font.sans-serif": [FONT, "DejaVu Sans"],
-    "font.size": FS_TICK, "axes.labelsize": FS_LABEL, "xtick.labelsize": FS_TICK,
-    "ytick.labelsize": FS_TICK, "legend.fontsize": FS_SMALL, "axes.linewidth": 0.6,
-    "xtick.major.width": 0.6, "ytick.major.width": 0.6, "ytick.minor.width": 0.4,
-    "axes.spines.top": False, "axes.spines.right": False, "mathtext.fontset": "dejavusans",
-    "savefig.dpi": DPI,
-})
-
+MEDIUM = "paper"
 FIG_DIR = os.path.join(HERE, "figures")
-KIM_PNG = os.path.join(FIG_DIR, "report_y2_kim2019_grain.png")
-SCHEMATIC_PNG = os.path.join(ROOT, "docs", "figures", "model_schematic.png")
+DOC_FIG_DIR = os.path.join(ROOT, "docs", "figures")
+KIM_NAME = "kim2019_brown_rice_baf_paper"
+STRUCT_NAME = "model_structure_paper"
 SCORES_JSON = os.path.join(ROOT, "params", "transfer_scores.json")
 
 # the two variants, exactly as validation/transfer_sourced.py runs them
@@ -77,8 +56,9 @@ VARIANTS = {
     "redistributed_fit": dict(shoot="redistributed", lipid_loading=False, f_xy_source="fit"),
     "redistributed_lipid": dict(shoot="redistributed", lipid_loading=True),
 }
-LABELS = {"redistributed_fit": "model, default (redistributed_fit)",
-          "redistributed_lipid": "model, lipid co-loading (redistributed_lipid)"}
+# one colour (and marker) per entity, in PALETTE order, reused in every report figure
+COLOR_MAP = {"default": PALETTE[0], "lipid": PALETTE[1], "measured": PALETTE[2]}
+MARKER_MAP = {"default": MARKERS[0], "lipid": MARKERS[1], "measured": MARKERS[2]}
 
 
 # ---------------------------------------------------------------------------
@@ -86,6 +66,7 @@ LABELS = {"redistributed_fit": "model, default (redistributed_fit)",
 # ---------------------------------------------------------------------------
 def kim_numbers():
     """Model BAFs, measured bounds and the log10 RMSEs (PFOA not scored, as in kim2019_censored)."""
+    import numpy as np
     assert api.variant_key(**VARIANTS["redistributed_fit"]) == api.variant_key(), \
         "redistributed_fit is no longer model_api's default"
     b = lp.kim2019_grain_baf_bounds()
@@ -107,184 +88,206 @@ def kim_numbers():
     return b, preds, scores
 
 
-def kim_figure(b, preds, scores, path=KIM_PNG):
+def kim_figure(b, preds, scores):
+    import numpy as np
     names = list(K.CHAIN)
     xi = np.arange(len(names))
     lo = np.array([b[n][0] for n in names])
     pub = np.array([b[n][1] for n in names])
     hi = np.array([b[n][2] for n in names])
+    small = MEDIA[MEDIUM]["small"]
 
-    fig, ax = plt.subplots(figsize=(WIDTH_CM * CM, 9.0 * CM))
-    ax.vlines(xi, lo, hi, color=C_BAND, lw=7, alpha=0.7, zorder=1,
-              label="measured, non-detects anywhere in 0 to MDL")
-    ax.plot(xi, pub, "o", color=C_OBS, ms=5.5, zorder=4,
-            label="measured, published (non-detects = 0)")
-    off = 0.17
-    ax.plot(xi - off, [preds["redistributed_fit"][n] for n in names], "s", color=C_DEFAULT,
-            ms=5.5, mec="white", mew=0.5, zorder=3, label=LABELS["redistributed_fit"])
-    ax.plot(xi + off, [preds["redistributed_lipid"][n] for n in names], "D", color=C_LIPID,
-            ms=5.0, mec="white", mew=0.5, zorder=3, label=LABELS["redistributed_lipid"])
+    fig, ax = new_figure("double", aspect=0.48)
+    ax.vlines(xi, lo, hi, color=COLOR_MAP["measured"], lw=7, alpha=0.2, zorder=1,
+              label="Measured, non-detects anywhere in 0–MDL")
+    ax.plot(xi, pub, ls="none", marker=MARKER_MAP["measured"], color=COLOR_MAP["measured"],
+            ms=5, zorder=4, label="Measured, published (non-detects = 0)")
+    off = 0.18
+    ax.plot(xi - off, [preds["redistributed_fit"][n] for n in names], ls="none",
+            marker=MARKER_MAP["default"], color=COLOR_MAP["default"], ms=5, zorder=3,
+            label="Model, default (redistributed_fit)")
+    ax.plot(xi + off, [preds["redistributed_lipid"][n] for n in names], ls="none",
+            marker=MARKER_MAP["lipid"], color=COLOR_MAP["lipid"], ms=4.5, zorder=3,
+            label="Model, lipid co-loading (redistributed_lipid)")
 
     ax.set_xticks(xi)
-    ax.set_xticklabels(names)
-    i_pfoa = names.index("PFOA")
-    ax.get_xticklabels()[i_pfoa].set_color("#777777")
-    ax.annotate("not scored*", (i_pfoa, 0), xycoords=("data", "axes fraction"),
-                xytext=(0, -21), textcoords="offset points", ha="center", va="top",
-                fontsize=FS_SMALL - 0.5, color="#777777")
+    ax.set_xticklabels([n + ("*" if n not in K.SCORED else "") for n in names])
+    for lab, n in zip(ax.get_xticklabels(), names):
+        if n not in K.SCORED:
+            lab.set_color(MUTED)
     ax.set_xlim(-0.6, len(names) - 0.4)
     ax.set_yscale("log")
-    ax.set_ylim(1e-1, 2e3)
-    ax.set_ylabel("brown-rice BAF  [L/kg dry weight]")
-    ax.grid(alpha=0.3, which="major", axis="y", lw=0.5)
-    ax.legend(frameon=False, loc="upper left", handlelength=1.4, borderaxespad=0.2)
+    ax.set_ylim(1e-1, 3e3)
+    ax.set_ylabel(axis_label("Brown-rice BAF, dry weight", "L kg-1"))
+    ax.legend(loc="upper left")
 
     sd, sl = scores["redistributed_fit"], scores["redistributed_lipid"]
     n = len(K.SCORED)
-    txt = (f"log10 RMSE, {n} congeners (PFOA excluded)\n"
-           f"point / 0–MDL interval\n"
-           f"default            {sd['point']:.3f} / {sd['interval']:.3f}  ({sd['inside']}/{n} inside)\n"
-           f"lipid co-loading  {sl['point']:.3f} / {sl['interval']:.3f}  ({sl['inside']}/{n} inside)")
-    ax.text(0.99, 0.03, txt, transform=ax.transAxes, ha="right", va="bottom",
-            fontsize=FS_SMALL, linespacing=1.35,
-            bbox=dict(boxstyle="round,pad=0.4", fc="white", ec="#BBBBBB", lw=0.5))
-    fig.text(0.01, 0.01, "* PFOA is scored per site instead (validation/kim2019_pfoa_anchor.py). "
-             "Pore water 1 µg/L, calibration site-year drivers, dry basis.",
-             fontsize=FS_SMALL - 1, color="#555555", ha="left", va="bottom")
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fig.savefig(path, dpi=DPI)
-    plt.close(fig)
-    return path
+    txt = (f"log$_{{10}}$ RMSE over {n} compounds (*PFOA not scored),\n"
+           f"point / 0–MDL interval:\n"
+           f"default  {sd['point']:.3f} / {sd['interval']:.3f}  ({sd['inside']} of {n} inside)\n"
+           f"lipid co-loading  {sl['point']:.3f} / {sl['interval']:.3f}  "
+           f"({sl['inside']} of {n} inside)")
+    ax.text(0.995, 0.03, txt, transform=ax.transAxes, ha="right", va="bottom",
+            fontsize=small, linespacing=1.3)
+    return save_figure(fig, KIM_NAME, outdir=FIG_DIR)
 
 
 # ---------------------------------------------------------------------------
-# 2. model structure (amendment 4)
+# 2. model structure (amendment 4), drawn on a centimetre grid
 # ---------------------------------------------------------------------------
-C_SOIL, C_ROOT, C_STEM, C_LEAF = "#E8E2D6", "#D5E8D4", "#DCE6F2", "#D9EAD3"
-C_GRAIN, C_HUSK = "#F6E3C6", "#EFEFEF"
-C_XYL, C_PHL, C_ENTRY = "#0072B2", "#D55E00", "#6B4E2E"
+C_XYL, C_PHL, C_ENTRY = PALETTE[0], PALETTE[1], PALETTE[2]
+LS_XYL, LS_PHL, LS_ENTRY = LINESTYLES[0], LINESTYLES[1], LINESTYLES[2]
+FILL_ORGAN, FILL_POOL = "white", "#F2F2F2"
 
 
-def _box(ax, x, y, w, h, fc, title, sub=None, ec="#333333", lw=0.8, ls="-", fs=8.0, sfs=6.6):
+def _text(ax, x, y, s, size, inside=False, **kw):
+    t = ax.text(x, y, s, fontsize=size, color=kw.pop("color", INK), linespacing=1.3, **kw)
+    if inside:                 # deliberately placed inside a drawn box: exempt from data overlap
+        allow_overlap(t)
+    return t
+
+
+def _box(ax, x, y, w, h, title, sub=None, fill=FILL_ORGAN, ls="-"):
+    base, small = MEDIA[MEDIUM]["base"], MEDIA[MEDIUM]["small"]
+    lw = MEDIA[MEDIUM]["axis"]
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.15",
-                                fc=fc, ec=ec, lw=lw, ls=ls, zorder=2))
+                                fc=fill, ec=INK, lw=lw, ls=ls, zorder=2))
     cx, cy = x + w / 2, y + h / 2
     if sub:
         two = "\n" in sub
-        ax.text(cx, cy + (0.30 if two else 0.17), title, ha="center", va="center", fontsize=fs, fontweight="bold",
-                zorder=3)
-        ax.text(cx, cy - (0.25 if two else 0.22), sub, ha="center", va="center", fontsize=sfs, color="#333333",
-                zorder=3, linespacing=1.2)
+        _text(ax, cx, cy + (0.36 if two else 0.22), title, base, inside=True, ha="center",
+              va="center", fontweight="bold", zorder=3)
+        _text(ax, cx, cy - (0.28 if two else 0.22), sub, small, inside=True, ha="center",
+              va="center", zorder=3)
     else:
-        ax.text(cx, cy, title, ha="center", va="center", fontsize=fs, fontweight="bold", zorder=3)
+        _text(ax, cx, cy, title, base, inside=True, ha="center", va="center",
+              fontweight="bold", zorder=3)
 
 
-def _arrow(ax, p, q, color, lw=1.3, rad=0.0, ls="-", ms=8):
-    ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=ms, color=color, lw=lw,
-                                 ls=ls, connectionstyle=f"arc3,rad={rad}", zorder=1.5,
-                                 shrinkA=0, shrinkB=0))
+def _arrow(ax, p, q, color, ls="-", rad=0.0, head=0.28, width=0.18):
+    """Arrow as a Line2D shaft + a Polygon head, so the overlap check sees the drawn geometry.
+    `rad` bends it like matplotlib's arc3 (quadratic Bezier, control point off the chord)."""
+    import numpy as np
+    from matplotlib.patches import Polygon
+    p, q = np.asarray(p, float), np.asarray(q, float)
+    d = q - p
+    c = (p + q) / 2 + rad * np.array([d[1], -d[0]])
+    s = np.linspace(0.0, 1.0, 60)[:, None]
+    pts = (1 - s) ** 2 * p + 2 * (1 - s) * s * c + s ** 2 * q
+    tan = 2 * (q - c)
+    tan /= np.hypot(*tan)
+    base = q - head * tan
+    keep = np.hypot(*(pts - q).T) >= head            # shaft stops where the head begins
+    shaft = np.vstack([pts[keep], base])
+    ax.plot(shaft[:, 0], shaft[:, 1], color=color, lw=MEDIA[MEDIUM]["line"], ls=ls,
+            solid_capstyle="butt", zorder=1.5)
+    nrm = np.array([-tan[1], tan[0]]) * width / 2
+    ax.add_patch(Polygon([q, base + nrm, base - nrm], closed=True, fc=color, ec="none",
+                         zorder=1.6))
 
 
-def schematic_figure(path=SCHEMATIC_PNG):
-    """Drawn on a centimetre grid (1 data unit = 1 cm on the printed page)."""
-    W, H = WIDTH_CM, 12.6
-    fig = plt.figure(figsize=(W * CM, H * CM))
-    ax = fig.add_axes((0, 0, 1, 1))
+def structure_figure():
+    base, small = MEDIA[MEDIUM]["base"], MEDIA[MEDIUM]["small"]
+    lw = MEDIA[MEDIUM]["line"]
+    W = MEDIA[MEDIUM]["widths"]["double"] * 2.54          # 17.78 cm
+    H = 14.6
+    fig, ax = new_figure("double", aspect=H / W)
     ax.set_xlim(0, W)
     ax.set_ylim(0, H)
-    ax.axis("off")
-    note = dict(fontsize=6.5, color="#333333", va="center", linespacing=1.25)
+    ax.set_axis_off()
 
     # --- soil and root (left column) ---
-    _box(ax, 0.3, 0.35, 5.0, 1.35, C_SOIL, "Soil pore water  $C_w^o(t)$",
-         "HYDRUS-1D (Method A) or constant;  $Q_{TP}(t)$")
-    rx, ry, rw, rh = 0.3, 2.9, 5.0, 1.45
-    _box(ax, rx, ry, rw, rh, C_ROOT, "Root (1)", "binding $B_1$;  organ water $\\theta_{fw}$(DVS)")
-    _arrow(ax, (2.8, 1.7), (2.8, ry), C_ENTRY, lw=1.6)
-    ax.text(3.0, 2.3, "linear equilibrium entry\n$\\lambda_{eq}(r_{eq}C_w^o - C_{w,1})$,"
-            "  $r_{eq}$ fitted", fontsize=6.5, color=C_ENTRY, va="center", linespacing=1.25)
+    _box(ax, 0.3, 0.3, 6.0, 1.5, "Soil pore water  $\\mathit{C}_{\\mathrm{w}}^{\\mathrm{o}}(\\mathit{t})$",
+         "HYDRUS-1D (Method A) or constant;  $\\mathit{Q}_{\\mathrm{TP}}(\\mathit{t})$",
+         fill=FILL_POOL)
+    rx, ry, rw, rh = 0.3, 3.3, 6.0, 1.6
+    _box(ax, rx, ry, rw, rh, "Root (1)",
+         "binding $\\mathit{B}_{1}$;  organ water $\\mathit{\\theta}_{\\mathrm{fw}}$(DVS)")
+    _arrow(ax, (1.6, 1.8), (1.6, ry), C_ENTRY, ls=LS_ENTRY)
+    _text(ax, 1.9, 2.55, "linear equilibrium entry\n"
+          "$\\mathit{\\lambda}_{\\mathrm{eq}}(\\mathit{r}_{\\mathrm{eq}}\\mathit{C}_{\\mathrm{w}}^{\\mathrm{o}}"
+          " - \\mathit{C}_{\\mathrm{w},1})$,  $\\mathit{r}_{\\mathrm{eq}}$ fitted", small, va="center")
 
     # --- xylem trunk and branches ---
-    xt = 6.2
-    ox, ow = 6.9, 3.7                      # organ column
+    xt = 6.95
+    ox, ow = 7.5, 4.3                    # organ column
+    nx = ox + ow + 0.3                   # notes column
     yj = ry + rh / 2
-    ax.plot([rx + rw, xt], [yj, yj], color=C_XYL, lw=1.6, zorder=1.4, solid_capstyle="butt")
-    seg_y = [3.30, 4.15, 5.00, 5.85]
-    seg_h = 0.70
-    ly, lh = 6.85, 1.55
-    hy, hh = 9.55, 1.30
-    ax.plot([xt, xt], [yj, hy + hh / 2], color=C_XYL, lw=1.6, zorder=1.4)
+    seg_y, seg_h = [3.45, 4.35, 5.25, 6.15], 0.75
+    ly, lh = 7.35, 1.75
+    hy, hh = 10.0, 1.9
+    ax.plot([rx + rw, xt], [yj, yj], color=C_XYL, lw=lw, ls=LS_XYL, solid_capstyle="butt")
+    ax.plot([xt, xt], [seg_y[0] + seg_h / 2, hy + hh / 2], color=C_XYL, lw=lw, ls=LS_XYL)
     for k, y in enumerate(seg_y):
-        _box(ax, ox, y, ow, seg_h, C_STEM, f"Stem segment {k + 1}", fs=7.0, lw=0.6)
-        _arrow(ax, (xt, y + seg_h / 2), (ox, y + seg_h / 2), C_XYL, lw=1.0, ms=6)
-    ax.text(ox, 2.75, "xylem $Q_{TP}$, loaded at $f_{xy}\\,C_{w,1}$  ($f_{xy}$ fitted per congener)",
-            fontsize=6.5, color=C_XYL, va="center")
-    ax.text(ox + ow + 0.25, 4.9, "sheath + culm: 0.29 (0.22–0.36) of\ntranspiration, split evenly "
-            "over the\nsegments; each keeps the solute its\nown transpiration deposits "
-            "(retention 1)", **note)
+        _box(ax, ox, y, ow, seg_h, f"Stem segment {k + 1}")
+        _arrow(ax, (xt, y + seg_h / 2), (ox, y + seg_h / 2), C_XYL)
+    _text(ax, ox, 2.85, "xylem $\\mathit{Q}_{\\mathrm{TP}}$, loaded at "
+          "$\\mathit{f}_{\\mathrm{xy}}\\,\\mathit{C}_{\\mathrm{w},1}$  "
+          "($\\mathit{f}_{\\mathrm{xy}}$ fitted per compound)", small, va="center")
+    _text(ax, nx, 5.2, "sheath + culm: 0.29 (0.22–0.36) of\ntranspiration, split evenly; each\n"
+          "segment keeps the solute its own\ntranspiration deposits (retention 1)",
+          small, va="center")
 
-    _box(ax, ox, ly, ow, lh, C_LEAF, "Leaf (3)",
-         "green blades: the remaining share;\ndead blades kept in the straw", sfs=6.2)
-    _arrow(ax, (xt, ly + lh / 2), (ox, ly + lh / 2), C_XYL, lw=1.2, ms=7)
+    _box(ax, ox, ly, ow, lh, "Leaf (3)", "green blades: remaining share;\ndead blades kept in the straw")
+    _arrow(ax, (xt, ly + lh / 2), (ox, ly + lh / 2), C_XYL)
 
     # --- panicle frame: husk + rachis pool and brown rice ---
-    ax.add_patch(FancyBboxPatch((6.7, 9.25), 10.05, 3.1, boxstyle="round,pad=0,rounding_size=0.2",
-                                fc="none", ec="#888888", lw=0.7, ls=(0, (4, 2)), zorder=1.2))
-    ax.text(6.9, 12.0, "Panicle", fontsize=7.5, fontweight="bold", va="center")
-    ax.text(6.9, 11.35, "transpiration share 0 before heading, 0.21 at DVS 1, 0.07 at DVS 2"
-            " → husk + rachis;\nno xylem reaches the brown rice"
-            " (Zee 1972; Oparka & Gates 1981)", fontsize=6.3, color="#333333", va="center",
-            linespacing=1.25)
-    _box(ax, ox, hy, ow, hh, C_HUSK, "Husk + rachis pool", "terminal; per kg dry")
-    _arrow(ax, (xt, hy + hh / 2), (ox, hy + hh / 2), C_XYL, lw=1.2, ms=7)
-    gx, gw = 12.6, 3.95
-    _box(ax, gx, hy, gw, hh, C_GRAIN, "Brown rice (4)", "phloem only; terminal")
+    ax.add_patch(FancyBboxPatch((7.3, 9.7), W - 7.3 - 0.2, 4.6,
+                                boxstyle="round,pad=0,rounding_size=0.2", fill=False,
+                                ec=MUTED, lw=MEDIA[MEDIUM]["axis"], ls=(0, (4, 2)), zorder=1.2))
+    _text(ax, 7.55, 13.9, "Panicle", base, va="center", fontweight="bold")
+    _text(ax, 7.55, 13.0, "transpiration share: 0 before heading, 0.21 at DVS 1, 0.07 at DVS 2,\n"
+          "deposited in the husk + rachis; no xylem reaches the brown rice", small, va="center")
+    _box(ax, ox, hy, ow, hh, "Husk + rachis pool", "terminal; per kg dry", fill=FILL_POOL)
+    _arrow(ax, (xt, hy + hh / 2), (ox, hy + hh / 2), C_XYL)
+    gx, gw = 13.2, W - 13.2 - 0.45
+    _box(ax, gx, hy, gw, hh, "Brown rice (4)", "phloem only; terminal")
 
     # --- phloem from the leaf ---
-    _arrow(ax, (ox + ow, ly + lh * 0.65), (gx + gw * 0.45, hy), C_PHL, lw=1.5, rad=0.25)
-    ax.text(ox + ow + 0.25, 7.45, "phloem to the grain: $T_{C,Ph}\\times$ grain dry growth,\n"
-            "loaded at $L_{Ph}\\,C_{w,3}$ ($L_{Ph}$ fitted); no pH ion trap",
-            fontsize=6.5, color=C_PHL, va="center", linespacing=1.25)
-    _arrow(ax, (ox, ly + lh * 0.25), (rx + 1.2, ry + rh), C_PHL, lw=1.2, rad=0.25,
-           ls=(0, (3, 2)))
-    ax.text(3.0, 5.15, "phloem to the root:\n$\\varphi\\,Q_{TP}$,  $\\varphi$ = 0.057\n(range 0.014–0.10)",
-            fontsize=6.5, color=C_PHL, va="center", linespacing=1.25)
+    _arrow(ax, (ox + ow, ly + lh * 0.75), (gx + gw * 0.45, hy), C_PHL, ls=LS_PHL, rad=0.25)
+    _text(ax, nx, 7.95, "phloem to the grain:\n"
+          "$\\mathit{T}_{\\mathrm{C,Ph}}$ × grain dry growth, loaded at\n"
+          "$\\mathit{L}_{\\mathrm{Ph}}\\,\\mathit{C}_{\\mathrm{w},3}$ ($\\mathit{L}_{\\mathrm{Ph}}$"
+          " fitted); no pH ion trap", small, va="center")
+    _arrow(ax, (ox, ly + lh * 0.25), (rx + 1.0, ry + rh), C_PHL, ls=LS_PHL, rad=0.25)
+    _text(ax, 3.4, 6.05, "phloem to the root:\n$\\mathit{\\varphi}\\,\\mathit{Q}_{\\mathrm{TP}}$, "
+          "$\\mathit{\\varphi}$ = 0.057\n(range 0.014–0.10)", small, va="center")
 
     # --- binding (every organ) ---
-    bx, by, bw, bh = 0.3, 8.75, 5.75, 3.6
+    bx, by, bw, bh = 0.3, 10.55, 6.3, 3.75
     ax.add_patch(FancyBboxPatch((bx, by), bw, bh, boxstyle="round,pad=0,rounding_size=0.2",
-                                fc="#FAFAF7", ec="#999999", lw=0.6, zorder=2))
-    ax.text(bx + 0.2, by + bh - 0.35, "Binding in every organ (basis A, fresh wt)",
-            fontsize=6.8, fontweight="bold", va="center", zorder=3)
-    ax.text(bx + 0.2, by + bh - 0.95,
-            "$B_k = \\theta_{fw} + (1-\\theta_{fw})\\,(f_{prot}K_{prot} + f_{PL}K_{PL}"
-            " + f_{cw}K_{cw})$", fontsize=6.5, va="center", zorder=3)
-    ax.text(bx + 0.2, by + 1.25,
-            "$K_{cw}$: one whole-wall value per compound, the\n"
-            "geometric mean of measured sorption on peat\n"
-            "(Makselon 2019) and on plant-derived sorbents\n"
-            "(Sörengård 2020); not measured on rice cell walls.\n"
-            "PFBA–PFHxA: lower end only; PFHpA, GenX: removed.",
-            fontsize=5.9, va="center", color="#333333", zorder=3, linespacing=1.3)
+                                fc="white", ec=MUTED, lw=MEDIA[MEDIUM]["axis"], zorder=2))
+    _text(ax, bx + 0.25, by + bh - 0.4, "Binding in every organ (basis A, fresh wt)", base,
+          inside=True, va="center", fontweight="bold", zorder=3)
+    _text(ax, bx + 0.25, by + bh - 1.05,
+          "$\\mathit{B}_{\\mathit{k}} = \\mathit{\\theta}_{\\mathrm{fw}} + (1 - \\mathit{\\theta}_{\\mathrm{fw}})"
+          "(\\mathit{f}_{\\mathrm{prot}}\\mathit{K}_{\\mathrm{prot}} + \\mathit{f}_{\\mathrm{PL}}"
+          "\\mathit{K}_{\\mathrm{PL}} + \\mathit{f}_{\\mathrm{cw}}\\mathit{K}_{\\mathrm{cw}})$",
+          small, inside=True, va="center", zorder=3)
+    _text(ax, bx + 0.25, by + bh - 1.55,
+          "$\\mathit{K}_{\\mathrm{cw}}$: one whole-wall value per compound,\n"
+          "the geometric mean of measured sorption\n"
+          "on peat (Makselon 2019) and plant-derived\n"
+          "sorbents (Sörengård 2020); not measured on\n"
+          "rice cell walls. PFBA–PFHxA: lower end only;\n"
+          "PFHpA, GenX: term removed.",
+          small, inside=True, va="top", zorder=3)
 
-    # --- line legend ---
-    lx, lyy = 12.7, 1.55
-    for i, (c, ls, t) in enumerate(((C_ENTRY, "-", "root entry"), (C_XYL, "-", "xylem"),
-                                    (C_PHL, "-", "phloem"))):
-        y = lyy - i * 0.45
-        ax.plot([lx, lx + 0.8], [y, y], color=c, lw=1.5, ls=ls)
-        ax.text(lx + 1.0, y, t, fontsize=6.5, va="center")
-    ax.text(lx, 2.15, "$\\gamma_k \\approx 0$ (no metabolism); air exchange off",
-            fontsize=6.2, color="#555555", va="center")
-
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fig.savefig(path, dpi=DPI)
-    plt.close(fig)
-    return path
+    # --- line key and fixed settings ---
+    kx, ky = 13.4, 1.55
+    for i, (c, ls, t) in enumerate(((C_ENTRY, LS_ENTRY, "root entry"), (C_XYL, LS_XYL, "xylem"),
+                                    (C_PHL, LS_PHL, "phloem"))):
+        y = ky - i * 0.5
+        ax.plot([kx, kx + 0.9], [y, y], color=c, lw=lw, ls=ls)
+        _text(ax, kx + 1.15, y, t, small, va="center")
+    _text(ax, nx, 2.3, "$\\mathit{\\gamma}_{\\mathit{k}}$ ≈ 0 (no metabolism); air exchange off",
+          small, va="center", color=MUTED)
+    return save_figure(fig, STRUCT_NAME, outdir=DOC_FIG_DIR)
 
 
 def main():
+    apply_style(MEDIUM)
     b, preds, scores = kim_numbers()
     print(f"{'PFAS':8}{'[lo, published, hi]':>28}{'default':>10}{'lipid':>10}")
     for nm in K.CHAIN:
@@ -294,8 +297,8 @@ def main():
     for v, s in scores.items():
         print(f"{v:22} log10 RMSE point {s['point']:.4f}  interval {s['interval']:.4f}  "
               f"inside {s['inside']}/{len(K.SCORED)}")
-    print(os.path.relpath(kim_figure(b, preds, scores), ROOT))
-    print(os.path.relpath(schematic_figure(), ROOT))
+    kim_figure(b, preds, scores)
+    structure_figure()
 
 
 if __name__ == "__main__":

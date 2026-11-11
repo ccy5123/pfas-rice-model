@@ -392,11 +392,15 @@ is opt-in and exactly zero at K_AW = 0; no measured volatile-compound plant data
   the PFAS brief (its slide 8 reads the census record). Guards: `test_policy_brief.py`,
   `test_policy_biocides_figures.py`, `test_bat_census_biocides.py`. Rebuilt on the default configuration; the
   first version (ccy5123/pfas-rice-model#65) carried pre-correction numbers.
-- **Annual-report figures** (year 2, rice section; 300 dpi, 17 cm, English labels):
-  `python validation/report_y2_figures.py` (~10 s) → `validation/figures/report_y2_kim2019_grain.png`
+- **Figures follow FIGSTYLE v1.2** (user, 2026-11-11): `validation/figstyle.py` is the setup block verbatim
+  (never edit it; replace it whole if a newer version arrives); `apply_style()` → `new_figure()` → `axis_label()`/
+  `var()`/`unit()` → `save_figure()` (overlap check, SVG + 600-dpi PNG), then a visual review. Arial is not installed
+  here (Liberation Sans fallback). Arrows: draw a Line2D shaft + Polygon head, not `FancyArrowPatch` (its path
+  carries a vertex at the origin that the overlap check reads as a filled triangle).
+- **Annual-report figures** (year 2, rice section; FIGSTYLE paper, double = 17.8 cm):
+  `python validation/report_y2_figures.py` (~10 s) → `validation/figures/kim2019_brown_rice_baf_paper.{svg,png}`
   (Kim 2019 brown-rice BAF, default + redistributed_lipid; stops if its RMSE differs from
-  `params/transfer_scores.json`) and `docs/figures/model_schematic.png` (the amendment-4 structure).
-  The written FIGSTYLE v1.2 spec is not in the repo; the script's style constants stand in for it.
+  `params/transfer_scores.json`) and `docs/figures/model_structure_paper.{svg,png}` (the amendment-4 structure).
 - **Compound lookup** (EPA CompTox): `python src/chem_lookup.py carbamazepine` (needs `CTX_API_KEY`;
   base URL `https://comptox.epa.gov/ctx-api`).
 - **Tests**: `pytest` (581 pass with the full stack incl. fastapi, 2 skipped (`test_sci_adk_rigor.py` without sci-adk); ~11 min). CI (`.github/workflows/tests.yml`) runs the whole suite;
