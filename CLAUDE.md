@@ -392,6 +392,11 @@ is opt-in and exactly zero at K_AW = 0; no measured volatile-compound plant data
   the PFAS brief (its slide 8 reads the census record). Guards: `test_policy_brief.py`,
   `test_policy_biocides_figures.py`, `test_bat_census_biocides.py`. Rebuilt on the default configuration; the
   first version (ccy5123/pfas-rice-model#65) carried pre-correction numbers.
+- **Annual-report figures** (year 2, rice section; 300 dpi, 17 cm, English labels):
+  `python validation/report_y2_figures.py` (~10 s) → `validation/figures/report_y2_kim2019_grain.png`
+  (Kim 2019 brown-rice BAF, default + redistributed_lipid; stops if its RMSE differs from
+  `params/transfer_scores.json`) and `docs/figures/model_schematic.png` (the amendment-4 structure).
+  The written FIGSTYLE v1.2 spec is not in the repo; the script's style constants stand in for it.
 - **Compound lookup** (EPA CompTox): `python src/chem_lookup.py carbamazepine` (needs `CTX_API_KEY`;
   base URL `https://comptox.epa.gov/ctx-api`).
 - **Tests**: `pytest` (581 pass with the full stack incl. fastapi, 2 skipped (`test_sci_adk_rigor.py` without sci-adk); ~11 min). CI (`.github/workflows/tests.yml`) runs the whole suite;
