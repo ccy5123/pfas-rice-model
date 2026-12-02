@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="468pt" height="289.133858pt" viewBox="0 0 468 289.133858" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>figstyle v1.2</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 289.133858 
+L 468 289.133858 
+L 468 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 126.598546 78.502474 
+L 458.366008 78.502474 
+L 458.366008 55.185608 
+L 126.598546 55.185608 
+z
+" clip-path="url(#pd8484a2ba0)" style="fill: #f2f2f2"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 126.598546 111.25712 
+L 458.366008 111.25712 
+L 458.366008 87.940253 
+L 126.598546 87.940253 
+z
+" clip-path="url(#pd8484a2ba0)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 126.598546 144.011766 
+L 458.366008 144.011766 
+L 458.366008 120.694899 
+L 126.598546 120.694899 
+z
+" clip-path="url(#pd8484a2ba0)" style="fill: #f2f2f2"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 126.598546 176.766411 
+L 458.366008 176.766411 
+L 458.366008 153.449545 
+L 126.598546 153.449545 
+z
+" clip-path="url(#pd8484a2ba0)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 126.598546 209.521057 
+L 458.366008 209.521057 
+L 458.366008 186.204191 
+L 126.598546 186.204191 
+z
+" clip-path="url(#pd8484a2ba0)" style="fill: #f2f2f2"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 250.669044 230.61727 
+L 250.669044 46.02541 
+" clip-path="url(#pd8484a2ba0)" style="fill: none; stroke-dasharray: 0.6,0.99; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 431.859719 230.61727 
+L 431.859719 46.02541 
+" clip-path="url(#pd8484a2ba0)" style="fill: none; stroke-dasharray: 0.6,0.99; stroke-dashoffset: 0; stroke: #7f7f7f; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 129.875261 46.02541 
+L 455.089292 46.02541 
+" clip-path="url(#pd8484a2ba0)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 129.875261 46.02541 
+L 129.875261 41.584102 
+" clip-path="url(#pd8484a2ba0)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 176.334409 46.02541 
+L 176.334409 41.584102 
+" clip-path="url(#pd8484a2ba0)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 222.793556 46.02541 
+L 222.793556 41.584102 
+" clip-path="url(#pd8484a2ba0)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 269.252703 46.02541 
+L 269.252703 41.584102 
+" clip-path="url(#pd8484a2ba0)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 315.71185 46.02541 
+L 315.71185 41.584102 
+" clip-path="url(#pd8484a2ba0)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 362.170998 46.02541 
+L 362.170998 41.584102 
+" clip-path="url(#pd8484a2ba0)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 408.630145 46.02541 
+L 408.630145 41.584102 
+" clip-path="url(#pd8484a2ba0)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 455.089292 46.02541 
+L 455.089292 41.584102 
+" clip-path="url(#pd8484a2ba0)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_12">
+    <defs>
+     <path id="m8faf1315af" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0072b2; stroke-width: 0.6"/>
+    </defs>
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#m8faf1315af" x="176.334409" y="66.844041" style="fill: #0072b2; stroke: #0072b2; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_13">
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#m8faf1315af" x="222.793556" y="66.844041" style="fill: #0072b2; stroke: #0072b2; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_14">
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#m8faf1315af" x="269.252703" y="66.844041" style="fill: #0072b2; stroke: #0072b2; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#m8faf1315af" x="362.170998" y="66.844041" style="fill: #0072b2; stroke: #0072b2; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_16">
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#m8faf1315af" x="455.089292" y="66.844041" style="fill: #0072b2; stroke: #0072b2; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_17">
+    <defs>
+     <path id="md231656f3e" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #e69f00; stroke-width: 0.6"/>
+    </defs>
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#md231656f3e" x="315.71185" y="99.598687" style="fill: #e69f00; stroke: #e69f00; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_18">
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#md231656f3e" x="362.170998" y="99.598687" style="fill: #e69f00; stroke: #e69f00; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_19">
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#md231656f3e" x="408.630145" y="99.598687" style="fill: #e69f00; stroke: #e69f00; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_20">
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#md231656f3e" x="455.089292" y="99.598687" style="fill: #e69f00; stroke: #e69f00; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <defs>
+     <path id="mbfa1ffa3f9" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #009e73; stroke-width: 0.6"/>
+    </defs>
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#mbfa1ffa3f9" x="222.793556" y="132.353332" style="fill: #009e73; stroke: #009e73; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_22">
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#mbfa1ffa3f9" x="455.089292" y="132.353332" style="fill: #009e73; stroke: #009e73; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_23">
+    <defs>
+     <path id="m4edd21435d" d="M 0 3 
+L 0 -3 
+" style="stroke: #56b4e9; stroke-width: 0.96"/>
+    </defs>
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#m4edd21435d" x="136.844133" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="160.967152" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="185.090171" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="209.21319" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="233.336209" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="257.459227" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="281.582246" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="305.705265" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="329.828284" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="353.951302" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="378.074321" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="402.19734" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="426.320359" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+     <use xlink:href="#m4edd21435d" x="450.443378" y="165.107978" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.96"/>
+    </g>
+   </g>
+   <g id="line2d_24">
+    <defs>
+     <path id="m45d2450f9d" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #7f7f7f; stroke-width: 0.6"/>
+    </defs>
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#m45d2450f9d" x="129.875261" y="197.862624" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#m45d2450f9d" x="246.02313" y="197.862624" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="line2d_26">
+    <g clip-path="url(#pd8484a2ba0)">
+     <use xlink:href="#m45d2450f9d" x="455.089292" y="197.862624" style="fill: #7f7f7f; stroke: #7f7f7f; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="129.875261" y="35.205849" transform="rotate(-0 129.875261 35.205849)">이앙</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(169.754409 25.759677)">분얼</text>
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(169.754409 35.195458)">중기</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(216.213556 25.780458)">유수</text>
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(212.923556 35.205849)">형성기</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(259.382703 25.780458)">출수기</text>
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(257.675359 35.08663)">(50 %)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(309.13185 25.731239)">등숙</text>
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(308.180288 35.209677)">10일</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(355.590998 25.731239)">등숙</text>
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(354.639435 35.209677)">20일</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(402.050145 25.731239)">등숙</text>
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(401.098583 35.209677)">30일</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(445.219292 25.735067)">성숙기</text>
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(448.509292 35.185067)">수확</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end" x="124.414069" y="48.54916" transform="rotate(-0 124.414069 48.54916)">생육단계</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #0072b2" x="121.683472" y="64.340542" transform="rotate(-0 121.683472 64.340542)">식물 전 기관  S1–S5</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #7f7f7f" x="121.683472" y="74.748648" transform="rotate(-0 121.683472 74.748648)">뿌리·잎몸·잎집+稈·이삭, 생중량+건물중</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #e69f00" x="121.683472" y="97.095188" transform="rotate(-0 121.683472 97.095188)">이삭 기관 분리  P1–P4</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #7f7f7f" x="121.683472" y="107.640013" transform="rotate(-0 121.683472 107.640013)">왕겨 / 현미 / 이삭축 각각 PFAS</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #009e73" x="121.683472" y="129.846005" transform="rotate(-0 121.683472 129.846005)">뿌리 3분획  R1–R2</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #7f7f7f" x="121.683472" y="140.25794" transform="rotate(-0 121.683472 140.25794)">표면 / 세포벽 / 막, 질량 수지</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #56b4e9" x="121.683472" y="162.615417" transform="rotate(-0 121.683472 162.615417)">논물·공극수  W</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #7f7f7f" x="121.683472" y="173.170085" transform="rotate(-0 121.683472 173.170085)">7–10일 간격 + 관개·낙수 전후</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #7f7f7f" x="121.683472" y="195.359125" transform="rotate(-0 121.683472 195.359125)">토양 깊이별  G1–G3</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #7f7f7f" x="121.683472" y="205.90395" transform="rotate(-0 121.683472 205.90395)">이앙 전 · 중간낙수 전 · 수확 후</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #7f7f7f" x="250.669044" y="242.561241" transform="rotate(-0 250.669044 242.561241)">중간낙수</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #7f7f7f" x="431.859719" y="242.571632" transform="rotate(-0 431.859719 242.571632)">낙수</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="13.824914" y="261.838743" transform="rotate(-0 13.824914 261.838743)">회차 기호(S1–S5, P1–P4, R1–R2, W, G1–G3)는 기록지의 시료 번호에 그대로 쓴다. 날짜는 생육단계 이름과 따로 적는다 (SOP 5.1).</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7px; font-family: 'NanumGothic', 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="13.824914" y="276.550576" transform="rotate(-0 13.824914 276.550576)">반복은 회차마다 독립 3반복 이상(소구 다른 위치). 보호구 포기는 제외하고, 채취 자리는 보호구 예비 포기로 보식한다.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd8484a2ba0">
+   <rect x="11.094318" y="3.00024" width="450.821465" height="283.133378"/>
+  </clipPath>
+ </defs>
+</svg>
