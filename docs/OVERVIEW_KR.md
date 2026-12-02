@@ -276,5 +276,7 @@ pytest                                            # 테스트
 ```
 
 **관련 문서**: 현재 상태 `CLAUDE.md` · 입력 출처 `docs/ASSUMPTIONS.md` · 유도 `pfas_rice_compartmental_model.tex` ·
-구조 입력 `structure_input.md` · 시각화 `visualization_tool.md` · 시료 채취 감사 `sampling_protocols_audit_KR.md`.
+구조 입력 `structure_input.md` · 시각화 `visualization_tool.md` ·
+시료 처리와 **새 채취 체크리스트** `rice_sample_processing_KR.md`(§3; 2026-12-02 개정 4 기준 갱신) ·
+그 앞 세션의 분취 감사 `sampling_protocols_audit_KR.md`(기록. 머리말에 낡은 부분을 적어 두었습니다).
 `docs/VALIDATION_*`, `docs/HANDOFF_*`, `docs/*_exploration.md`는 당시의 기록이며 현재 수치가 아닙니다.

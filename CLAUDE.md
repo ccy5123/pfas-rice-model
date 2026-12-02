@@ -341,7 +341,12 @@ is opt-in and exactly zero at K_AW = 0; no measured volatile-compound plant data
 - `docs/literature_db/` (curated parameter DB + `raw_si/` transcriptions) and
   `docs/literature_db/Sampling_Protocols.csv` / `docs/sampling_protocols_audit_KR.md`: how each
   dataset sampled and fractionated (Yamazaki = an Andosol paddy FIELD under irrigation-water
-  exposure; no dataset removed root plaque; brown rice is reconstructed for Yamazaki).
+  exposure; no dataset removed root plaque; brown rice is reconstructed for Yamazaki). The audit is
+  the record of a pre-amendment-1 session (its header says which parts are superseded); the current
+  read is `docs/rice_sample_processing_KR.md` (12 papers' handling, quoted with pages;
+  `Growth_Sampling_Protocols.csv`, 247 rows), whose **§3 is the checklist for new sampling** — what
+  to record and which model input each item closes, updated to amendment 4 on 2026-12-02 (§5.3 lists
+  every input still running on a physical bound or another crop's value).
 - Digitised values are checked against the original figures
   (`docs/literature_db/tools/fig_overlay_checks.py`, `gao2021_fig3_check.py`).
 - Weather: `raw_si/jma_tsukuba_2020.csv` (site-year), NASA POWER / JMA AMeDAS series for the
@@ -434,7 +439,9 @@ The next session's brief (Korean): `docs/HANDOFF_next_KR.md` (after amendment 4;
    grain lever since amendment 2a), a rice panicle transpiration share by stage, rice phloem sap per grain DM
    (T_C,Ph: one dwarf hydroponic cultivar at one stage, Hayashi & Chino 1990), φ (one vegetative barley budget), organ composition over a season, the rachis share of the panicle, rice-root cell-wall / plaque
    PFAS sorption (K_cw, K_surf), Yamazaki 2023 SI raw values (MQL flags, planting density, nursery), the
-   site's paddy soil.
+   site's paddy soil. If the user runs a field season, `docs/rice_sample_processing_KR.md` §3 is the
+   sampling checklist that closes these (sections A-I, each item naming the input it closes and the
+   band it narrows; §5.3 is the same list seen from the inputs' side).
 2. **Transfer datasets on their own drivers**: not possible from the papers — Tang's and Kim's SIs give no
    crop calendar, Kim's regions are anonymised, Li gives no stage dates (PREREG 9.17); each runs on the
    Yamazaki site-year, a stated limitation. Needs the authors' records.

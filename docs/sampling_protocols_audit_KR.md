@@ -9,6 +9,18 @@
 > `docs/literature_db/raw_si/rice_organ_biomass_literature.csv`에 있다.
 > 원문 PDF는 사용자가 제공했으며 저작권 때문에 커밋하지 않았다.
 
+> **이 문서는 그 세션의 기록이고, 현재 모델 상태가 아니다(확인 2026-12-02).** 당시 모델은 개정 1 이전이다.
+> 기록이므로 내용은 고치지 않았다. 아래만 참고하라.
+>
+> - **여전히 유효**: §2(데이터셋별 분취·전처리), §3(문헌의 기관 질량 자료), §4(레포 서술의 정정 내역), §6(저자 문의 항목).
+>   §2의 내용은 2026-10-25에 받은 본문 PDF로 재확인되어 `docs/rice_sample_processing_KR.md` §1.9와 §4로 이어졌다.
+> - **낡음**: §1.1의 드라이버 표(기본 드라이버는 이제 `src/oryza2000.py`의 ORYZA2000 **포트**이고, `oryza_growth`·
+>   `growth_rice`는 `scenario="generic"` 대안으로 남았다), §1.3의 모든 수치(개정 2a에서 전부 재적합했다. 현재 기본 구성은
+>   `redistributed_fit`이고 Yamazaki log10 RMSE 0.115다), §1.4의 θ_fw 공백(개정 2a에서 출처 있는 단계별 앵커로 대체:
+>   `params/rice_theta_stage_sourced.csv`), §5의 남은 일(1·6번 완료, two-pool 관련 분석은 `validation/archive/`로 내려갔다).
+> - **지금 상태를 보려면**: `CLAUDE.md` §6 · `docs/ASSUMPTIONS.md` · `params/value_provenance.csv` ·
+>   실험 설계용 체크리스트는 `docs/rice_sample_processing_KR.md` §3(2026-12-02에 개정 4 기준으로 갱신).
+
 ## 0. 요약
 
 1. **성장모델**: 기본 바이오매스 드라이버는 **ORYZA2000 Level-1의 Python 재구현**
